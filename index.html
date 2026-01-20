@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Beni Affeder misin?</title>
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ffb6c1, #ffc0cb);
+  overflow: hidden;
+  text-align: center;
+}
+
+h2 {
+  color: #fff;
+  margin-bottom: 30px;
+}
+
+button {
+  font-size: 22px;
+  padding: 15px 30px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#yes {
+  background: #ff4d6d;
+  color: white;
+  z-index: 2;
+}
+
+#no {
+  background: #fff;
+  color: #333;
+  position: absolute;
+  z-index: 1;
+}
+
+.character {
+  font-size: 50px;
+  margin: 5px;
+  display: inline-block;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+.heart, .confetti {
+  position: fixed;
+  bottom: -20px;
+  font-size: 24px;
+  animation: fly 4s linear forwards;
+}
+
+@keyframes fly {
+  to { transform: translateY(-110vh); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<h2>Seni üzdüğüm için özür dilerim…<br>Beni affeder misin? 💖</h2>
+
+<!-- Karakterler -->
+<div id="characters">
+  <span class="character">🧸</span>
+  <span class="character">🐱</span>
+  <span class="character">🐶</span>
+  <span class="character">🐱</span>
+  <span class="character">🧸</span>
+</div>
+
+<!-- Butonlar -->
+<button id="yes">💖 EVET</button>
+<button id="no">HAYIR</button>
+
+<script>
+const yesBtn = document.getElementById("yes");
+const noBtn = document.getElementById("no");
+
+// HAYIR basınca sadece kaçacak
+function kac() {
+  const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+  const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+  noBtn.style.position = "absolute";
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+// HAYIR olayları (hover + touch)
+noBtn.addEventListener("mouseover", kac);
+noBtn.addEventListener("touchstart", (e) => {
+  e.preventDefault();
+  kac();
+});
+
+// EVET tuşuna basınca kalpler ve konfeti + YouTube aç
+yesBtn.addEventListener("click", () => {
+  // Kalpler
+  const hearts = setInterval(() => {
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.innerText = '💖';
+    h.style.left = Math.random() * 100 + 'vw';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 4000);
+  }, 200);
+
+  // Konfeti
+  const confetti = setInterval(() => {
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    const colors = ['🎉','✨','🎊','💫'];
+    c.innerText = colors[Math.floor(Math.random()*colors.length)];
+    c.style.left = Math.random()*100 + 'vw';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),4000);
+  }, 300);
+
+  // 2,5 saniye sonra YouTube aç
+  setTimeout(() => {
+    clearInterval(hearts);
+    clearInterval(confetti);
+    // Eski YouTube linki (sade değil, canlı açılacak)
+    window.open("https://www.youtube.com/watch?v=h9z244tELKc", "_blank");
+  }, 2500);
+});
+</script>
+
+</body>
+</html>
